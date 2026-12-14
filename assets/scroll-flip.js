@@ -10,16 +10,15 @@
   var STICKY = '.framer-m09soj';
   var PERSPECTIVE = 1200;
 
+  var isMobile = window.matchMedia('(max-width: 809.98px)').matches;
+
   // Keyframes at 0%, 50% and 100% of the pin. The midpoint is a real stop, not
   // an interpolation artifact — every channel changes direction or slope there.
-  var TRANSLATE_X = [0, 340, 340];
+  // On mobile, translateX stays at 0 so the portrait doesn't slide off a narrow screen.
+  var TRANSLATE_X = isMobile ? [0, 0, 0] : [0, 340, 340];
   var SCALE = [1, 0.9, 1];
-  var ROTATE_Z = [0, 10, 5];
+  var ROTATE_Z = isMobile ? [0, 5, 2] : [0, 10, 5];
   var ROTATE_Y = [0, 150, 340];
-
-  // mobile-fit.css makes the sticky container position:static on small screens,
-  // so the flip has no travel and would apply bad transforms. Skip entirely.
-  if (window.matchMedia('(max-width: 809.98px)').matches) return;
 
   var card = document.querySelector(CARD);
   var sticky = card && document.querySelector(STICKY);

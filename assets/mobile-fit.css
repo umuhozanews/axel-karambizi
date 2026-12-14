@@ -103,8 +103,6 @@
      Collapse those blocks so the landing reads as one stacked unit.
      ---------------------------------------------------------------- */
   .framer-OzlK9 .framer-10wy60n,
-  .framer-OzlK9 .framer-o0zby,
-  .framer-OzlK9 .framer-m09soj,
   .framer-OzlK9 .framer-iesngu,
   .framer-OzlK9 .framer-bo4nxh,
   .framer-OzlK9 .framer-bmwyn,
@@ -113,11 +111,29 @@
     min-height: 0 !important;
   }
 
-  /* the pin has no travel left once the block is content-sized, and
-     scroll-flip.js already no-ops at zero travel */
+  /* Scroll track: 220vh gives 120vh of sticky travel for the portrait flip */
+  .framer-OzlK9 .framer-o0zby {
+    height: 220vh !important;
+    position: relative !important;
+    min-height: 0 !important;
+  }
+
+  /* Sticky portrait container: sticks in view while the user scrolls through the track */
   .framer-OzlK9 .framer-m09soj {
-    position: static !important;
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    overflow: hidden !important;
     padding-top: clamp(86px, 12.5vh, 110px) !important;
+  }
+
+  /* Project cards: start hidden; JS adds .mobile-in when card enters viewport */
+  [data-framer-name^="Featured Project - "] {
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1) !important;
+  }
+  [data-framer-name^="Featured Project - "].mobile-in {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   /* the two text columns were spaced apart across the 100vh block */

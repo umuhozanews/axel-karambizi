@@ -316,9 +316,44 @@
     }, true);
   }
 
+  function initMobileProjectAnimations() {
+    if (!window.matchMedia('(max-width: 809.98px)').matches) return;
+    if (!window.IntersectionObserver) return;
+
+    window.addEventListener('load', function () {
+      var cards = document.querySelectorAll('[data-framer-name^="Featured Project - "]');
+      if (!cards.length) return;
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('mobile-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+
+      // Brief delay to let Framer hydration settle, then hide off-screen cards
+      setTimeout(function () {
+        cards.forEach(function (card, i) {
+          var rect = card.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.9) {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(60px)';
+            card.style.transitionDelay = (i * 0.08) + 's';
+            observer.observe(card);
+          } else {
+            card.classList.add('mobile-in');
+          }
+        });
+      }, 700);
+    });
+  }
+
   // Run route guards immediately
   initProjectRouteGuards();
   initAnchorSmoothScroll();
+  initMobileProjectAnimations();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
