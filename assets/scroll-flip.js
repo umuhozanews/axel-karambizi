@@ -17,6 +17,10 @@
   var ROTATE_Z = [0, 10, 5];
   var ROTATE_Y = [0, 150, 340];
 
+  // mobile-fit.css makes the sticky container position:static on small screens,
+  // so the flip has no travel and would apply bad transforms. Skip entirely.
+  if (window.matchMedia('(max-width: 809.98px)').matches) return;
+
   var card = document.querySelector(CARD);
   var sticky = card && document.querySelector(STICKY);
   var track = sticky && sticky.parentElement;
