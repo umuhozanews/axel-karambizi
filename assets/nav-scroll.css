@@ -176,12 +176,25 @@ nav.framer-z7I7P {
 
 /* 5. Mobile & Tablet Navigation (< 810px) */
 @media (max-width: 809.98px) {
-  nav.framer-z7I7P {
+  /* The nav wrapper must be position:fixed — not the nav itself.
+     The wrapper has transform:translateX(-50%) as an inline style, which
+     creates a new containing block. Any position:fixed on a child of a
+     transformed element is relative to that element, not the viewport.
+     Fix: hoist fixed positioning to the wrapper, make the nav relative. */
+  .framer-1eztli7-container {
     position: fixed !important;
     top: 16px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
     z-index: 9999 !important;
+  }
+
+  nav.framer-z7I7P {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    z-index: auto !important;
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
     box-sizing: border-box !important;
   }
