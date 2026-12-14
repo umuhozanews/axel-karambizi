@@ -21,9 +21,11 @@
   var ROTATE_Y = [0, 150, 340];
 
   var card = document.querySelector(CARD);
-  var sticky = card && document.querySelector(STICKY);
+  if (!card) return;
+  var sticky = document.querySelector(STICKY);
   var track = sticky && sticky.parentElement;
-  if (!card || !track) return;
+  // On desktop the sticky track must exist; on mobile we auto-play so it's optional.
+  if (!isMobile && !track) return;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
@@ -73,6 +75,33 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     releaseAppearAnimation();
     card.style.transform = transformAt(1);
+    return;
+  }
+
+  // On mobile the layout has no sticky travel, so auto-play the flip once on load.
+  if (isMobile) {
+    function runMobileFlip() {
+      releaseAppearAnimation();
+      var duration = 2200;
+      var t0 = null;
+      function easeInOut(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
+      function frame(ts) {
+        if (!t0) t0 = ts;
+        var t = Math.min((ts - t0) / duration, 1);
+        card.style.transform = transformAt(easeInOut(t));
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    var mobileIntro = transformAnimations().map(function (a) { return a.finished; });
+    if (mobileIntro.length) {
+      Promise.race([
+        Promise.all(mobileIntro).catch(function () {}),
+        new Promise(function (res) { setTimeout(res, 1400); })
+      ]).then(runMobileFlip);
+    } else {
+      setTimeout(runMobileFlip, 500);
+    }
     return;
   }
 
