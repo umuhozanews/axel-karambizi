@@ -131,22 +131,6 @@
       "description": "East Africa's most trusted tech gadget's delivery store. Premium quality gadgets paid after inspection with a delivery time below 20 minutes",
       "image": "./assets/hipooooo.jpeg",
       "link": "https://www.hippotech.rw/"
-    },
-    {
-      "id": "project-1792254356201",
-      "title": "New Project",
-      "category": "Software / Venture",
-      "description": "Description of the project and impact.",
-      "image": "./assets/project_risevana.png",
-      "link": "./project-detail/"
-    },
-    {
-      "id": "project-1792254359499",
-      "title": "New Project",
-      "category": "Software / Venture",
-      "description": "Description of the project and impact.",
-      "image": "./assets/project_risevana.png",
-      "link": "./project-detail/"
     }
   ],
   "more_projects": [
@@ -188,7 +172,7 @@
       "tag": "Most Viewed",
       "excerpt": "Pausing on the shores of Lake Kivu with The Almanack of Naval Ravikant, and why making space to reflect matters as much as building.",
       "image": "./assets/explore_reading_water.png",
-      "link": "./blog-detail/",
+      "link": "./blogs/lake-kivu-stillness/",
       "body": ""
     },
     {
@@ -199,8 +183,8 @@
       "tag": "",
       "excerpt": "Out on the waters of Lake Kivu, taking in Rwanda’s natural beauty, adventure, fresh air and the freedom of boundless horizons.",
       "image": "./assets/explore_lake_kivu_jetski.png",
-      "link": "./blog-detail/",
-      "body": " hogashdoufboUAFVOBSuhbfoSDGFBGOUDSGYFOdsgfodsugfudsgvodsgodufgougbofiGOSDFGSODFUHGSADDOUHGASDOUFGSDOU"
+      "link": "./blogs/lake-kivu-speed/",
+      "body": ""
     }
   ],
   "about": {
