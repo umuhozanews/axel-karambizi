@@ -12,20 +12,42 @@
 
   var isMobile = window.matchMedia('(max-width: 809.98px)').matches;
 
-  // Keyframes at 0%, 50% and 100% of the pin. The midpoint is a real stop, not
-  // an interpolation artifact — every channel changes direction or slope there.
-  // On mobile, translateX stays at 0 so the portrait doesn't slide off a narrow screen.
-  var TRANSLATE_X = isMobile ? [0, 0, 0] : [0, 340, 340];
+  // Keyframes at 0%, 50% and 100% of the pin (desktop/tablet). The midpoint is a
+  // real stop, not an interpolation artifact — every channel changes slope there.
+  var TRANSLATE_X = [0, 340, 340];
   var SCALE = [1, 0.9, 1];
-  var ROTATE_Z = isMobile ? [0, 5, 2] : [0, 10, 5];
+  var ROTATE_Z = [0, 10, 5];
   var ROTATE_Y = [0, 150, 340];
 
   var card = document.querySelector(CARD);
   if (!card) return;
   var sticky = document.querySelector(STICKY);
   var track = sticky && sticky.parentElement;
-  // On desktop the sticky track must exist; on mobile we auto-play so it's optional.
-  if (!isMobile && !track) return;
+
+  function transformAnimations() {
+    if (!card.getAnimations) return [];
+    return card.getAnimations().filter(function (anim) {
+      var frames = anim.effect && anim.effect.getKeyframes ? anim.effect.getKeyframes() : [];
+      return frames.some(function (f) { return 'transform' in f; });
+    });
+  }
+
+  // The intro appear animation is filled `both` and never handed off, because the
+  // runtime that would take it over is disabled. A finished effect still outranks
+  // inline styles, so it has to be dropped before the card will accept a transform.
+  function releaseAppearAnimation() {
+    transformAnimations().forEach(function (anim) { anim.cancel(); });
+  }
+
+  // On phones (<= 809.98px), match Portavia: the portrait sits upright and
+  // centered between the hero headlines without 3D tilt or scroll-pinning.
+  if (isMobile) {
+    releaseAppearAnimation();
+    card.style.transform = 'perspective(' + PERSPECTIVE + 'px)';
+    return;
+  }
+
+  if (!track) return;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
@@ -44,21 +66,6 @@
     travel = track.offsetHeight - sticky.offsetHeight;
   }
 
-  function transformAnimations() {
-    if (!card.getAnimations) return [];
-    return card.getAnimations().filter(function (anim) {
-      var frames = anim.effect && anim.effect.getKeyframes ? anim.effect.getKeyframes() : [];
-      return frames.some(function (f) { return 'transform' in f; });
-    });
-  }
-
-  // The intro appear animation is filled `both` and never handed off, because the
-  // runtime that would take it over is disabled. A finished effect still outranks
-  // inline styles, so it has to be dropped before the card will accept a transform.
-  function releaseAppearAnimation() {
-    transformAnimations().forEach(function (anim) { anim.cancel(); });
-  }
-
   function transformAt(p) {
     return 'perspective(' + PERSPECTIVE + 'px)' +
       ' translateX(' + at(TRANSLATE_X, p).toFixed(2) + 'px)' +
@@ -75,33 +82,6 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     releaseAppearAnimation();
     card.style.transform = transformAt(1);
-    return;
-  }
-
-  // On mobile the layout has no sticky travel, so auto-play the flip once on load.
-  if (isMobile) {
-    function runMobileFlip() {
-      releaseAppearAnimation();
-      var duration = 2200;
-      var t0 = null;
-      function easeInOut(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
-      function frame(ts) {
-        if (!t0) t0 = ts;
-        var t = Math.min((ts - t0) / duration, 1);
-        card.style.transform = transformAt(easeInOut(t));
-        if (t < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-    var mobileIntro = transformAnimations().map(function (a) { return a.finished; });
-    if (mobileIntro.length) {
-      Promise.race([
-        Promise.all(mobileIntro).catch(function () {}),
-        new Promise(function (res) { setTimeout(res, 1400); })
-      ]).then(runMobileFlip);
-    } else {
-      setTimeout(runMobileFlip, 500);
-    }
     return;
   }
 

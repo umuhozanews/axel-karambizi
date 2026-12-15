@@ -353,6 +353,15 @@ nav.framer-z7I7P {
     font-weight: 500 !important;
   }
 
+  /* Hide the 3D hover backface on touch viewports so it never peeks under mobile nav links */
+  .framer-xFpDQ .framer-1f9aah8 {
+    display: none !important;
+  }
+
+  .framer-xFpDQ .framer-glk0yt {
+    transform: none !important;
+  }
+
   nav.framer-z7I7P.mobile-nav-open .framer-gBieo {
     display: flex !important;
     align-items: center !important;
@@ -374,18 +383,10 @@ nav.framer-z7I7P {
     text-decoration: none !important;
   }
 
-  /* 6. Landing Picture Fit on Mobile */
-  #hero img[alt*="Portrait of Axel Karambizi"],
-  #hero img[alt*="alternate view"] {
-    object-position: 50% 18% !important;
-    transform: scale(1.3) !important;
-    transform-origin: 50% 25% !important;
-  }
-
-  /* Avatar Card Badge on Mobile: Centered Waving Hand */
+  /* Avatar Card Badge on Mobile: Centered Waving Hand inside 52x52 circle */
   .framer-DCBRB .framer-1rl3kp7-container svg {
-    width: 26px !important;
-    height: 26px !important;
+    width: 28px !important;
+    height: 28px !important;
     margin: auto !important;
   }
 }
@@ -551,8 +552,8 @@ nav.framer-z7I7P {
 .framer-1mkj5ho h2.framer-text {
   overflow: visible !important;
   font-size: clamp(32px, 4.5vw, 54px) !important;
-  line-height: 1.25 !important;
-  letter-spacing: 0.01em !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
   padding-top: 8px !important;
   padding-bottom: 8px !important;
   margin: 0 !important;
@@ -569,15 +570,21 @@ nav.framer-z7I7P {
 @media (max-width: 809.98px) {
   #service,
   .framer-1mkj5ho {
-    padding-top: 150px !important;
-    padding-bottom: 70px !important;
-    scroll-margin-top: 90px !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    scroll-margin-top: 80px !important;
+  }
+  #service .framer-cby2j3,
+  .framer-1mkj5ho .framer-cby2j3 {
+    padding: 80px 20px !important;
   }
   #service h2.framer-text,
   .framer-1mkj5ho h2.framer-text {
-    font-size: clamp(26px, 7.2vw, 36px) !important;
-    line-height: 1.25 !important;
-    margin-top: 8px !important;
+    font-size: 42px !important;
+    line-height: 1.2 !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
   }
 }
 

@@ -1,179 +1,474 @@
 /**
- * Phone-width corrections for layout the Framer export only solved for desktop.
- * Loaded after the page's own styles, so every rule here has to outrank the
+ * Responsive layout corrections aligned with the Portavia design reference
+ * (https://portavia.framer.website/).
+ * Loaded after the page's own styles, so every rule here outranks the
  * generated breakpoint rules with !important.
  */
 
+/* ==========================================================================
+   Global dark-mode contrast on purple accent surfaces (all viewports)
+   In Axel's dark theme the accent remains indigo (#6a71df), so foreground
+   content sitting on purple surfaces must stay crisp white (#ffffff).
+   ========================================================================== */
+footer,
+.framer-owsqmh-container,
+.framer-qh2v9z-container,
+.framer-12o7i4v,
+.framer-1q7koe5 {
+  --token-861b2ae9-dee3-4143-a255-6faa9a39d943: #ffffff !important;
+}
+
+/* Circular creator logo badge in footer */
+footer .framer-1oj5jgg {
+  border-radius: 99px !important;
+  overflow: hidden !important;
+}
+
+/* ==========================================================================
+   Phone-width layout (<= 809.98px) — matches Portavia mobile specs
+   ========================================================================== */
 @media (max-width: 809.98px) {
   /* ----------------------------------------------------------------
-     Footer contact row
-
-     The export keeps three side-by-side columns at every width. On a
-     390px screen each column slot is ~97px while its contents are
-     199px (email), 141px (phone) and 126px (social icons), so all
-     three overlap. Stack them instead and let the text wrap.
+     1. Home hero + centered portrait (Portavia 390px composition)
+     "AXEL KARAMBIZI / FOUNDER" above, 180x252 upright portrait centered,
+     "BUILDER / tagline" below — all inside one clean 100svh viewport.
      ---------------------------------------------------------------- */
-  .framer-1kf0g8a,
-  .framer-55e6gk {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 20px !important;
-    height: auto !important;
-  }
-
-  .framer-1tae0xk,
-  .framer-l3m5rn,
-  .framer-1rqfqsr,
-  .framer-1xsdui6,
-  .framer-8ap9o0 {
-    width: 100% !important;
-    /* the bottom-bar slots carry max-width: 50% for the two-up desktop row */
-    max-width: 100% !important;
-    height: auto !important;
-    align-items: flex-start !important;
-  }
-
-  .framer-ag8ogu,
-  .framer-ej8lng,
-  .framer-81mo0s,
-  .framer-ppwbyj,
-  .framer-dos27s {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    align-items: flex-start !important;
-    justify-content: flex-start !important;
-  }
-
-  /* white-space: pre on the generated text blocks stops the long email and
-     copyright lines from wrapping, pushing them past the viewport edge. */
-  .framer-ag8ogu p,
-  .framer-ej8lng p,
-  .framer-81mo0s p,
-  .framer-ppwbyj p,
-  .framer-ppwbyj div,
-  .framer-o6x19g p,
-  .framer-nehj0r p {
-    white-space: normal !important;
-  }
-
-  .framer-7icq1w,
-  .framer-55e6gk > div {
-    height: auto !important;
-  }
-
-  /* ----------------------------------------------------------------
-     Home hero portrait
-
-     Framer pins the card to 180x252 on phones (340x476 on desktop),
-     leaving it adrift in a 100vh section. Scale it with the viewport
-     and let the card's aspect-ratio derive the height.
-     ---------------------------------------------------------------- */
-  .framer-1526o8l,
-  .framer-OzlK9 .framer-1y3f9q6,
-  .framer-OzlK9 .framer-174865s,
-  .framer-OzlK9 .framer-5cjz9e {
-    width: min(92vw, 400px) !important;
-    height: auto !important;
-  }
-
-  /* The portrait's natural 0.71 aspect makes a full-width card 500px tall,
-     which leaves no room for the name and titles on one screen. Keep the card
-     wide but give it whatever height is left after the text block (~240px)
-     and the floating theme toggle, and crop towards the top of the frame. */
-  .framer-OzlK9 .framer-43x9nz,
-  .framer-OzlK9 .framer-43x9nz .framer-1526o8l,
-  .framer-OzlK9 .framer-43x9nz .framer-1y3f9q6,
-  .framer-OzlK9 .framer-43x9nz .framer-174865s {
-    height: clamp(230px, calc(100vh - 400px), 460px) !important;
-  }
-
-  .framer-OzlK9 .framer-43x9nz img {
-    object-fit: cover !important;
-    object-position: 50% 12% !important;
-  }
-
-  /* ----------------------------------------------------------------
-     Home hero composition
-
-     On desktop the portrait is an overlay centred between the FOUNDER and
-     BUILDER columns, and the whole landing fits one 900px screen. The same
-     markup unfolds into four full-height blocks on a phone, which left the
-     portrait alone on the first screen and pushed the name ~1000px down.
-     Collapse those blocks so the landing reads as one stacked unit.
-     ---------------------------------------------------------------- */
-  .framer-OzlK9 .framer-10wy60n,
-  .framer-OzlK9 .framer-o0zby,
-  .framer-OzlK9 .framer-m09soj,
-  .framer-OzlK9 .framer-iesngu,
-  .framer-OzlK9 .framer-bo4nxh,
-  .framer-OzlK9 .framer-bmwyn,
-  .framer-OzlK9 .framer-14gfby1 {
+  .framer-OzlK9 .framer-10wy60n {
     height: auto !important;
     min-height: 0 !important;
   }
 
-  /* scroll-flip.js auto-plays the flip on mobile; no sticky travel needed */
-  .framer-OzlK9 .framer-m09soj {
-    position: static !important;
-    padding-top: clamp(86px, 12.5vh, 110px) !important;
+  .framer-OzlK9 .framer-o0zby {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
   }
 
-  /* Project cards: start hidden; JS adds .mobile-in when card enters viewport */
+  .framer-OzlK9 .framer-m09soj {
+    position: relative !important;
+    top: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .framer-OzlK9 .framer-43x9nz {
+    width: 180px !important;
+    height: 252px !important;
+    transform: perspective(1200px) !important;
+    pointer-events: auto !important;
+  }
+
+  .framer-OzlK9 .framer-1526o8l,
+  .framer-OzlK9 .framer-1y3f9q6,
+  .framer-OzlK9 .framer-174865s {
+    width: 180px !important;
+    height: 252px !important;
+  }
+
+  .framer-OzlK9 .framer-43x9nz img {
+    object-fit: cover !important;
+    object-position: 50% 15% !important;
+    transform: none !important;
+  }
+
+  .framer-OzlK9 .framer-iesngu {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    height: 100vh !important;
+    height: 100svh !important;
+  }
+
+  .framer-OzlK9 .framer-bo4nxh {
+    height: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 280px !important;
+    padding: 0 !important;
+  }
+
+  .framer-OzlK9 .framer-bmwyn {
+    height: min-content !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 25px 0 0 0 !important;
+  }
+
+  .framer-OzlK9 .framer-14gfby1 {
+    height: min-content !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  .framer-OzlK9 .framer-1behxzj {
+    position: relative !important;
+    bottom: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    padding: 0 20px !important;
+    justify-content: center !important;
+  }
+
+  .framer-OzlK9 .framer-q5jzto {
+    width: 100% !important;
+    flex: 1 0 0 !important;
+  }
+
+  .framer-OzlK9 .framer-q5jzto p {
+    text-align: center !important;
+    --framer-text-alignment: center !important;
+  }
+
+  /* Compact vertical spacing for short phones (e.g. 667px SE screens) */
+  @media (max-height: 700px) {
+    .framer-OzlK9 .framer-43x9nz,
+    .framer-OzlK9 .framer-1526o8l,
+    .framer-OzlK9 .framer-1y3f9q6,
+    .framer-OzlK9 .framer-174865s {
+      width: 160px !important;
+      height: 224px !important;
+    }
+    .framer-OzlK9 .framer-bo4nxh {
+      gap: 244px !important;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     2. Waving-hand badges (Hero & Contact portraits)
+     Matches Portavia mobile: 52x52 circle anchored on bottom-left edge
+     of the 180x252 portrait with a crisp centered white hand.
+     ---------------------------------------------------------------- */
+  .framer-owsqmh-container,
+  .framer-qh2v9z-container {
+    width: 52px !important;
+    height: 52px !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: 26px !important;
+    left: -24px !important;
+    transform: translateZ(30px) !important;
+  }
+
+  .framer-owsqmh-container > .framer-1b429fx,
+  .framer-qh2v9z-container > .framer-1b429fx {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .framer-owsqmh-container .framer-1t4im-container,
+  .framer-owsqmh-container .framer-jctaa,
+  .framer-owsqmh-container .framer-1rl3kp7-container,
+  .framer-owsqmh-container .framer-1rl3kp7-container > div,
+  .framer-qh2v9z-container .framer-1t4im-container,
+  .framer-qh2v9z-container .framer-jctaa,
+  .framer-qh2v9z-container .framer-1rl3kp7-container,
+  .framer-qh2v9z-container .framer-1rl3kp7-container > div {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .framer-owsqmh-container .framer-jctaa .framer-1rl3kp7-container svg,
+  .framer-qh2v9z-container .framer-jctaa .framer-1rl3kp7-container svg {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* ----------------------------------------------------------------
+     3. Services section ("WHAT I CAN DO FOR YOU")
+     Full-width accordion rows with flush-right chevron, matching
+     Portavia's 42px section heading and 80px 20px container rhythm.
+     ---------------------------------------------------------------- */
+  #service,
+  .framer-1mkj5ho {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  #service .framer-cby2j3,
+  .framer-1mkj5ho .framer-cby2j3 {
+    width: 100% !important;
+    padding: 80px 20px !important;
+  }
+
+  #service .framer-aukzsn,
+  .framer-1mkj5ho .framer-aukzsn {
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 36px !important;
+  }
+
+  #service h2.framer-text,
+  .framer-1mkj5ho h2.framer-text {
+    font-size: clamp(34px, 10vw, 42px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #service .services-responsive-wrap,
+  #service .framer-1pu3wi0-container,
+  #service .framer-1yzos42,
+  #service .framer-1yzos42 > div,
+  #service .framer-1id3mzr,
+  #service .framer-nrx7op,
+  #service .framer-of9a55 {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+  }
+
+  #service .framer-nrx7op {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  /* ----------------------------------------------------------------
+     4. About Me section (Portavia mobile rhythm)
+     Vertical stack of stats (number + label on baseline), inline
+     Call Today / Email rows, and full-width filled purple My Story CTA.
+     ---------------------------------------------------------------- */
+  #about,
+  .framer-jnkhxp {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .framer-1nnsoah {
+    padding: 80px 20px !important;
+    align-items: flex-start !important;
+  }
+
+  .framer-1ku9a3t {
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 36px !important;
+  }
+
+  .framer-u8r5tp {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 28px !important;
+    width: 100% !important;
+  }
+
+  .framer-bsCWJ.framer-1y7zim2 {
+    flex-direction: row !important;
+    align-items: baseline !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  .framer-bsCWJ .framer-zfw4zw-container {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  .framer-bsCWJ .framer-zfw4zw-container h3 {
+    font-size: 48px !important;
+    line-height: 1.05 !important;
+  }
+
+  .framer-bsCWJ .framer-nnrta1 {
+    width: auto !important;
+    flex: 1 1 auto !important;
+  }
+
+  .framer-s5afec {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .framer-DtzTd .framer-1mw2538,
+  .framer-wttbM .framer-zw9vyd {
+    flex-direction: row !important;
+    align-items: baseline !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  /* Full-width filled purple primary CTA buttons on mobile (My Story & Submit) */
+  .framer-nbkoze-container,
+  .framer-2o1wbf-container {
+    width: 100% !important;
+  }
+
+  .framer-nbkoze-container .framer-InsWF,
+  .framer-2o1wbf-container .framer-eGUKg {
+    width: 100% !important;
+    min-height: 44px !important;
+    background-color: var(--token-54672876-03f0-4dca-8fdb-32c421a5c4d1, #6a71df) !important;
+    border-color: var(--token-54672876-03f0-4dca-8fdb-32c421a5c4d1, #6a71df) !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .framer-nbkoze-container .framer-InsWF h4,
+  .framer-nbkoze-container .framer-InsWF p,
+  .framer-2o1wbf-container .framer-eGUKg h4,
+  .framer-2o1wbf-container .framer-eGUKg p {
+    color: #ffffff !important;
+    --framer-text-color: #ffffff !important;
+    --extracted-1eung3n: #ffffff !important;
+  }
+
+  /* ----------------------------------------------------------------
+     5. Featured Project cards (full-width square-ish Portavia style)
+     ---------------------------------------------------------------- */
+  .framer-O6Pza .framer-ensd48 {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 20px !important;
+  }
+
+  .framer-11gwpp8 {
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    max-height: 360px !important;
+  }
+
+  /* Subtle stronger scrim so titles pop cleanly over photography */
+  .framer-O6Pza .framer-17rrz4o {
+    opacity: 0.72 !important;
+  }
+
+  /* Project cards scroll reveal */
   [data-framer-name^="Featured Project - "] {
-    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1) !important;
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
   [data-framer-name^="Featured Project - "].mobile-in {
     opacity: 1 !important;
     transform: none !important;
   }
 
-  /* the two text columns were spaced apart across the 100vh block */
-  .framer-OzlK9 .framer-bo4nxh {
-    justify-content: flex-start !important;
-    gap: 6px !important;
-    padding-top: 0 !important;
-    padding-bottom: 72px !important;
+  /* ----------------------------------------------------------------
+     6. Contact section (centered 180x252 portrait + stacked form)
+     ---------------------------------------------------------------- */
+  #contact .framer-nvqzqz {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  #contact .framer-1ckq09x {
+    width: 180px !important;
+    height: 252px !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+  }
+
+  #contact .framer-5cjz9e {
+    width: 180px !important;
+    height: 252px !important;
+  }
+
+  #contact .framer-5cjz9e img {
+    object-fit: cover !important;
+    object-position: 50% 18% !important;
+  }
+
+  #contact form .framer-19vubzs {
+    flex-direction: column !important;
+    gap: 20px !important;
+    width: 100% !important;
+  }
+
+  #contact form .framer-z0dhqe,
+  #contact form .framer-3s0kgn {
+    width: 100% !important;
+    flex: none !important;
   }
 
   /* ----------------------------------------------------------------
-     Waving-hand badge
-
-     The hand SVG is pinned to 52px at every breakpoint, but on phones its
-     clipping parent shrinks to 25px, so only the top-left corner of the
-     hand survived. Let the SVG scale with its box instead.
+     7. Footer (Portavia centered phone layout with crisp white text)
      ---------------------------------------------------------------- */
-  .framer-owsqmh-container,
-  .framer-owsqmh-container > .framer-1b429fx {
-    width: 76px !important;
-    height: 76px !important;
-  }
-
-  .framer-owsqmh-container .framer-1t4im-container,
-  .framer-owsqmh-container .framer-jctaa,
-  .framer-owsqmh-container .framer-1rl3kp7-container,
-  .framer-owsqmh-container .framer-1rl3kp7-container > div {
-    width: 38px !important;
-    height: 38px !important;
-  }
-
-  /* the export ships both a 26px and a 52px !important rule for this svg and
-     the 52px one wins on source order, so out-specify them both */
-  .framer-owsqmh-container .framer-jctaa .framer-1rl3kp7-container svg {
+  footer .framer-1kf0g8a,
+  footer .framer-55e6gk {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px !important;
     width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
   }
 
-  /* The badge overlay sits at a fixed 172px down a 252px card, which lands
-     mid-portrait once the card grows. The card's 3D perspective also drags
-     anything left of centre further left, so anchor it on the card edge
-     rather than outside it. */
-  .framer-owsqmh-container {
-    top: 66% !important;
-    /* the card's 3D perspective shifts this ~30px further left than its
-       computed offset, so inset it enough to stay inside the viewport */
-    left: 40px !important;
-    right: auto !important;
-    bottom: auto !important;
+  footer .framer-1tae0xk,
+  footer .framer-l3m5rn,
+  footer .framer-1rqfqsr,
+  footer .framer-1xsdui6,
+  footer .framer-8ap9o0 {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  footer .framer-ag8ogu,
+  footer .framer-ej8lng,
+  footer .framer-81mo0s {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+
+  footer .framer-ppwbyj,
+  footer .framer-dos27s {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  footer .framer-ag8ogu p,
+  footer .framer-ej8lng p,
+  footer .framer-81mo0s p,
+  footer .framer-ppwbyj p,
+  footer .framer-ppwbyj div,
+  footer .framer-o6x19g p,
+  footer .framer-nehj0r p {
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  footer .framer-7icq1w,
+  footer .framer-55e6gk > div {
+    height: auto !important;
+  }
+
+  /* Bottom clearance so the floating theme toggle never covers footer credits */
+  footer .framer-55e6gk {
+    padding-bottom: 44px !important;
   }
 }

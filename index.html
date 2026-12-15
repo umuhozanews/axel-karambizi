@@ -272,30 +272,30 @@
   }
 }
 
-/* Mobile adjustments: neat, smaller cards that don't zoom-crop the photos */
+/* Mobile adjustments: match Portavia full-width square/tall project cards */
 @media (max-width: 809.98px) {
   .framer-O6Pza .framer-ensd48 {
-    max-width: 320px !important;
-    width: 88% !important;
+    max-width: 100% !important;
+    width: 100% !important;
     margin: 0 auto !important;
-    border-radius: 16px !important;
+    border-radius: 20px !important;
   }
   .framer-11gwpp8 {
-    aspect-ratio: 16 / 10 !important;
+    aspect-ratio: 1 / 1 !important;
     height: auto !important;
-    max-height: 200px !important;
+    max-height: 360px !important;
   }
   .framer-11gwpp8 img {
     object-fit: cover !important;
     object-position: center center !important;
   }
   .framer-O6Pza .framer-12s38yx {
-    gap: 8px !important;
-    padding: 12px !important;
+    gap: 10px !important;
+    padding: 18px !important;
   }
   .framer-O6Pza .framer-qhutoj h2 {
-    font-size: 19px !important;
-    line-height: 1.25 !important;
+    font-size: 26px !important;
+    line-height: 1.15 !important;
   }
 }
 
@@ -529,22 +529,36 @@
     min-height: auto !important;
   }
   .framer-o0zby {
-    position: relative !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
     height: 100vh !important;
+    height: 100svh !important;
   }
+  .framer-1mkj5ho,
   .framer-jnkhxp {
-    padding: 60px 0 80px 0 !important;
+    min-height: auto !important;
+    padding: 0 !important;
   }
   .framer-1nnsoah {
-    padding: 0 20px !important;
+    padding: 80px 20px !important;
+    align-items: flex-start !important;
+  }
+  .framer-chfl5 {
+    margin-top: 0 !important;
   }
   .framer-u8r5tp {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 28px !important;
   }
   .framer-s5afec {
     flex-direction: column !important;
-    gap: 20px !important;
+    gap: 10px !important;
+  }
+  .framer-nbkoze-container {
+    width: 100% !important;
   }
 }
 </style>
@@ -613,8 +627,8 @@
 }
 </script>
 
-  <link rel="stylesheet" href="./assets/nav-scroll.css?v=20261214a"/>
-<link rel="stylesheet" href="./assets/mobile-fit.css?v=20261214c"/>
+  <link rel="stylesheet" href="./assets/nav-scroll.css?v=20261214d"/>
+<link rel="stylesheet" href="./assets/mobile-fit.css?v=20261214d"/>
 <style id="faq-critical-fixes">
 /* FAQ Responsive Layout & Complete Text Wrap Fixes */
 .framer-1wntvpv-container,
@@ -732,15 +746,15 @@
 <script>typeof document<"u"&&(window.process={...window.process,env:{...window.process?.env,NODE_ENV:"production"}});</script><div aria-hidden="true" id="svg-templates" style="position: absolute; overflow: hidden; bottom: 0; left: 0; width: 0; height: 0; z-index: 0; contain: strict">
 </div>
 <!-- Start of bodyEnd -->
-<script src="./assets/scroll-flip.js?v=20261214c" defer=""></script>
+<script src="./assets/scroll-flip.js?v=20261214d" defer=""></script>
 <script src="./assets/nav-scroll.js?v=20261214b" defer=""></script>
 <script src="./assets/service-hover.js?v=20261005g" defer=""></script>
-<script src="./assets/services-accordion.js?v=20261005g" defer=""></script>
+<script src="./assets/services-accordion.js?v=20261214d" defer=""></script>
 <script src="./assets/faq-accordion.js?v=20261017c" defer=""></script>
 <script src="./assets/contact.js?v=20261005g" defer=""></script>
 <script src="./assets/theme-toggle.js?v=20261005g" defer=""></script>
 <!-- End of bodyEnd -->
-<script src="./assets/cookie-consent.js?v=20261005g" defer></script>
+<script src="./assets/cookie-consent.js?v=20261214d" defer></script>
 <script src="./assets/analytics.js?v=20261005g" defer></script>
 <script src="./assets/site-sync.js?v=20261017g" defer></script>
 <script id="purge-bars">

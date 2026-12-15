@@ -305,27 +305,49 @@
           width: calc(100% - 24px);
           max-width: none;
           transform: translateY(30px);
-          padding: 20px 20px;
-          border-radius: 18px;
+          padding: 14px 16px;
+          border-radius: 16px;
         }
         #axel-cookie-banner.is-visible {
           transform: translateY(0);
         }
+        .acb-inner {
+          gap: 10px;
+        }
+        .acb-badge {
+          display: none;
+        }
+        .acb-title {
+          font-size: 15px;
+        }
+        .acb-icon-shield {
+          width: 18px;
+          height: 18px;
+        }
+        .acb-desc {
+          font-size: 12.5px;
+          line-height: 1.45;
+        }
         .acb-bottom-row {
           flex-direction: column-reverse;
           align-items: stretch;
-          gap: 12px;
+          gap: 8px;
+          padding-top: 2px;
         }
         .acb-btn-group {
-          flex-direction: column;
+          flex-direction: row;
+          gap: 8px;
           width: 100%;
         }
         .acb-btn {
-          width: 100%;
-          padding: 12px 18px;
+          flex: 1 1 0;
+          padding: 9px 12px;
+          font-size: 12.5px;
         }
         .acb-toggle-link {
           text-align: center;
+          font-size: 12px;
+          padding: 2px 0;
         }
       }
     `;
