@@ -4,7 +4,7 @@
   "description": "Kigali-based founder and builder of companies, communities and technology.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#14140f",
+  "background_color": "#ffffff",
   "theme_color": "#5e67e6",
   "icons": [
     {

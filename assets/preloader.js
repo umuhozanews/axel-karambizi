@@ -24,6 +24,15 @@
 
   var root = document.documentElement;
 
+  var isDarkPref = false;
+  try {
+    isDarkPref = localStorage.getItem('site_theme_v2') === 'dark';
+  } catch (e) {}
+  root.setAttribute('data-theme', isDarkPref ? 'dark' : 'light');
+
+  var preloaderBg = isDarkPref ? '#14140f' : '#ffffff';
+  var preloaderFg = isDarkPref ? '#dadada' : '#14140f';
+
   function seen() {
     try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
   }
@@ -40,14 +49,13 @@
   var style = document.createElement('style');
   style.textContent = [
     'html.axel-preloading, html.axel-preloading body { overflow: hidden !important; }',
-    // paint the cover colour on the root too, so the gap between this rule
-    // landing and the overlay being appended is brand dark and not white
-    'html.axel-preloading { background: #14140f !important; }',
+    // paint the cover colour on the root too, matching the active default theme
+    'html.axel-preloading { background: ' + preloaderBg + ' !important; }',
     'html.axel-preloading body > *:not(#axel-preloader) { visibility: hidden !important; }',
     '#axel-preloader {',
     '  position: fixed; inset: 0; z-index: 2147483647;',
     '  display: flex; align-items: center; justify-content: center;',
-    '  background: #14140f;',
+    '  background: ' + preloaderBg + ';',
     '  opacity: 1; transition: opacity ' + FADE + 'ms ease;',
     '}',
     '#axel-preloader.is-leaving { opacity: 0; }',
@@ -55,7 +63,7 @@
     '  font-family: Antonio, "Antonio Placeholder", sans-serif;',
     '  font-weight: 700; text-transform: uppercase;',
     '  font-size: clamp(2.1rem, 11vw, 7rem); line-height: 1;',
-    '  letter-spacing: -0.02em; color: #dadada;',
+    '  letter-spacing: -0.02em; color: ' + preloaderFg + ';',
     '  white-space: nowrap; display: flex;',
     '}',
     // each cell is sized by an invisible copy of its final letter and the

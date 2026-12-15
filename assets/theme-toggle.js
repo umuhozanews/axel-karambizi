@@ -6,7 +6,11 @@
 (function () {
   'use strict';
 
+  if (window.__axelThemeToggleInitialized) return;
+  window.__axelThemeToggleInitialized = true;
+
   var CONTAINER_SELECTOR = '.framer-1978dwj-container';
+  var STORAGE_KEY = 'site_theme_v2';
 
   var DARK = { variant: 'framer-v-ts09mz', name: 'Light', knob: '3px' };
   var LIGHT = { variant: 'framer-v-10g3uoh', name: 'Dark', knob: '23px' };
@@ -41,13 +45,14 @@
     '--token-dd08076e-6859-4f97-84b7-c05dcc1e773f': 'rgba(20, 20, 15, 0.9)'
   };
 
-  var isLight = false;
+  // Default to white (light mode) unless the visitor explicitly switched to dark.
+  var isLight = true;
   try {
-    var saved = localStorage.getItem('site_theme');
-    if (saved === 'light') {
-      isLight = true;
-    } else if (saved === 'dark') {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'dark') {
       isLight = false;
+    } else if (saved === 'light') {
+      isLight = true;
     }
   } catch (e) {}
 
@@ -57,7 +62,7 @@
       var div = document.createElement('div');
       div.className = 'framer-1978dwj-container';
       div.innerHTML = [
-        '<div class="framer-fidmwm framer-Yj9la framer-1t0b5g1 framer-v-ts09mz" data-framer-name="Light" style="width:100%">',
+        '<div class="framer-fidmwm framer-Yj9la framer-1t0b5g1 framer-v-10g3uoh" data-framer-name="Dark" style="width:100%">',
         '  <div class="framer-1ls9u1z-container">',
         '    <div class="framer-5y8r2q" data-framer-name="Switch" role="switch" aria-label="Toggle light and dark mode" tabindex="0">',
         '      <div class="framer-6w89s2" data-framer-name="Knob"></div>',
@@ -69,7 +74,7 @@
     }
   }
 
-  function applyTheme() {
+  function applyTheme(persist) {
     var state = isLight ? LIGHT : DARK;
     var activeTokens = isLight ? LIGHT_TOKENS : DARK_TOKENS;
 
@@ -89,6 +94,11 @@
     } else {
       document.body.classList.add('theme-dark');
       document.body.classList.remove('theme-light');
+    }
+
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isLight ? '#ffffff' : '#14140f');
     }
 
     // Update all switch instances
@@ -118,21 +128,23 @@
       }
     });
 
-    try {
-      localStorage.setItem('site_theme', themeName);
-    } catch (e) {}
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, themeName);
+      } catch (e) {}
+    }
 
     window.dispatchEvent(new CustomEvent('theme_changed', { detail: { theme: themeName } }));
   }
 
   function toggleTheme() {
     isLight = !isLight;
-    applyTheme();
+    applyTheme(true);
   }
 
   function init() {
     ensureFloatingSwitch();
-    applyTheme();
+    applyTheme(false);
 
     // Document-level event delegation catches clicks on any switch anywhere
     document.addEventListener('click', function (e) {
